@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="icon" href="play.png">
+
+    <style>
+        @font-face {
+            font-family: "Neofolia";
+            src: url("fonts/neofolia.woff") format("woff"),
+                 url("fonts/neofolia.ttf") format("truetype");
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            user-select: none;
+        }
+
+        body {
+            color: aliceblue;
+            background-color: #07191E;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        body.fade-in {
+            opacity: 1;
+        }
+
+        /* ================= PARTICLES BACKGROUND ================= */
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #02F5A1;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); opacity: 0.6; }
+            50% { transform: translateY(-500px) translateX(50px); opacity: 0.3; }
+            100% { transform: translateY(0) translateX(0); opacity: 0.6; }
+        }
+
+        header {
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: bold;
+            font-family: Neofolia;
+            color: #02F5A1;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            z-index: 10;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: aliceblue;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #02F5A1;
+        }
+
+        .burger {
+            display: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: #02F5A1;
+            user-select: none;
+        }
+
+        h1 {
+            margin: 20px 0 10px;
+            color: #02F5A1;
+            font-size: clamp(28px, 5vw, 50px);
+            text-align: center;
+            animation: fadeup 1s ease;
+            z-index: 5;
+            position: relative;
+        }
+
+        .subtitle {
+            color: aliceblue;
+            font-size: clamp(14px, 2.5vw, 18px);
+            text-align: center;
+            margin-bottom: 30px;
+            z-index: 5;
+            position: relative;
+            opacity: 0.8;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            z-index: 5;
+            position: relative;
+        }
+
+        .btn {
+            font-family: Neofolia, Arial, sans-serif;
+            color: #02F5A1;
+            padding: 14px 28px;
+            border-radius: 15px;
+            border: 2px solid #02F5A1;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 20px 50px #02F5A1;
+            background-color: #02F5A1;
+            color: #07191E;
+        }
+
+        @keyframes fadeup {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* BURGER MENU */
+        @media (max-width: 768px) {
+            nav {
+                position: fixed;
+                top: 70px;
+                right: 20px;
+                background: rgba(7, 25, 30, 0.95);
+                width: 220px;
+                flex-direction: column;
+                padding: 25px;
+                gap: 20px;
+                display: none;
+                border-radius: 15px;
+                animation: slideIn 0.3s ease;
+                z-index: 1000;
+                box-shadow: 0 10px 40px #02F5A1;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                color: #02F5A1;
+                font-size: 18px;
+            }
+
+            nav a:hover {
+                color: #ffffff;
+            }
+
+            .burger {
+                display: block;
+            }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ================= ANIMATED GRADIENT ================= */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(120deg, #07191E, #0a1f2d, #07191E, #0a1f2d);
+            background-size: 400% 400%;
+            z-index: -2;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">ALI JAHR</div>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="burger" id="burger">☰</div>
+    </header>
+
+    <h1>Contact Me ✨</h1>
+    <div class="subtitle">Feel free to reach out to me via Instagram or Telegram. I’m happy to connect!</div>
+
+    <div class="contact-buttons">
+        <a href="https://www.instagram.com/kali-obsessed" target="_blank" class="btn">Instagram</a>
+        <a href="https://t.me/Kali_obsessed" target="_blank" class="btn">Telegram</a>
+    </div>
+
+    <!-- Particles -->
+    <script>
+        const numParticles = 20;
+        for (let i = 0; i < numParticles; i++) {
+            const p = document.createElement("div");
+            p.classList.add("particle");
+            p.style.left = Math.random() * window.innerWidth + "px";
+            p.style.top = Math.random() * window.innerHeight + "px";
+            p.style.width = p.style.height = (3 + Math.random() * 4) + "px";
+            p.style.animationDuration = (8 + Math.random() * 7) + "s";
+            document.body.appendChild(p);
+        }
+
+        const burger = document.getElementById("burger");
+        const nav = document.getElementById("navMenu");
+
+        burger.addEventListener("click", () => {
+            nav.classList.toggle("active");
+            burger.textContent = nav.classList.contains("active") ? "✖" : "☰";
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.body.classList.add("fade-in");
+        });
+    </script>
+
+</body>
+
+</html>

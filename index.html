@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALI-JAHR</title>
+    <link rel="icon" href="play.png">
+
+    <style>
+        @font-face {
+            font-family: "Neofolia";
+            src: url("fonts/neofolia.woff") format("woff"),
+                url("fonts/neofolia.ttf") format("truetype");
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            user-select: none;
+        }
+
+        body {
+            color: aliceblue;
+            background-color: #07191E;
+        }
+
+        .particle {
+            position: absolute;
+            background: #02F5A1;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translateY(-500px) translateX(50px);
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.6;
+            }
+        }
+
+        /* BACKGROUND GRADIENT ANIMATED */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(120deg, #07191E, #0a1f2d, #07191E, #0a1f2d);
+            background-size: 400% 400%;
+            z-index: -2;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeleft {
+            from {
+                opacity: 0;
+                transform: translateX(80px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes faderight {
+            from {
+                opacity: 0;
+                transform: translateX(-80px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeup {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* LAYOUT */
+        .container {
+            padding: 40px 20px;
+        }
+
+        .title-box {
+            width: 90%;
+            max-width: 700px;
+            margin-left: 10%;
+        }
+
+        .ww {
+            font-size: clamp(30px, 7vw, 80px);
+            animation: fadeleft 1s ease;
+            font-family: Neofolia;
+        }
+
+        .ww2 {
+            font-size: clamp(30px, 7vw, 80px);
+            color: #02F5A1;
+            animation: fadeleft 1s ease;
+            font-family: Neofolia;
+        }
+
+        .p {
+            font-size: clamp(14px, 2.5vw, 22px);
+            margin-top: 10px;
+            animation: fadeleft 1s ease;
+        }
+
+        .redblue {
+            margin-top: 20px;
+            animation: faderight 1s ease;
+        }
+
+        .red {
+            color: brown;
+        }
+
+        .blue {
+            color: blue;
+            margin-left: 10px;
+        }
+
+        .left {
+            margin-left: 15px;
+            color: rgb(239, 224, 255);
+        }
+
+        .me {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 14px;
+        }
+
+        /* BUTTONS */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 60px;
+            animation: fadeup 1s ease;
+        }
+
+        .btn {
+            font-family: Lucida;
+            color: #02F5A1;
+            padding: 12px 25px;
+            border-radius: 15px;
+            border: 2px solid #02F5A1;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 50px #02F5A1;
+        }
+
+        /* DESKTOP */
+        @media (min-width: 501px) {
+            .btn:hover {
+                background-color: #02F5A1;
+                color: #07191E;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 500px) {
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 80%;
+                max-width: 250px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="title-box">
+            <div class="ww">HI I'M</div>
+            <div class="ww2">ALI JAHR</div>
+            <p class="p">This content is responsive and changes based on screen size.</p>
+
+            <div class="redblue">
+                <a class="red" href="#">RED TEAM</a>
+                <a class="blue" href="#">BLUE TEAM</a>
+                <a class="left" href="#">EXPLORE MORE</a>
+            </div>
+
+            <p class="me">DEVELOPED BY ALI JAHROUN</p>
+        </div>
+
+        <div class="buttons">
+            <a href="https://github.com/jahrounali-lang/" class="btn">Github</a>
+            <a href="Skills.html" class="btn">Skills</a>
+            <a href="Contact.html" class="btn">Contact</a>
+        </div>
+    </div>
+
+
+    <script>
+        const numParticles = 20;
+        for (let i = 0; i < numParticles; i++) {
+            const p = document.createElement("div");
+            p.classList.add("particle");
+            p.style.left = Math.random() * window.innerWidth + "px";
+            p.style.top = Math.random() * window.innerHeight + "px";
+            p.style.width = p.style.height = (3 + Math.random() * 4) + "px";
+            p.style.animationDuration = (8 + Math.random() * 7) + "s";
+            document.body.appendChild(p);
+        }
+    </script>
+</body>
+
+</html>
